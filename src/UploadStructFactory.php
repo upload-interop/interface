@@ -34,6 +34,15 @@ interface UploadStructFactory
      *       structure that corresponds to the structure in which the
      *       `upload_files_array` fields were indexed; cf. [README-FILES.md][].
      *
+     * - Notes:
+     *
+     *     - **Some combinations of field names give a value that fits no
+     *       `upload_files_*` type.** A file field named `h[error]` followed by
+     *       one named `h` gives a `$_FILES['h']` whose `tmp_name` is a string
+     *       and whose `error` is an array, so it is neither an
+     *       `upload_files_item_array` nor an `upload_files_group_array`. An
+     *       implementation can throw an [_UploadThrowable_][] for such a value.
+     *
      * @param upload_files_array $files
      * @return upload_structs_array
      */
