@@ -1,5 +1,13 @@
 # Change Log
 
+## 1.1.0
+
+- Add a Note on `newUploadsFromFiles()` for values that fit no
+  `upload_files_*` type. Directives and types are unchanged.
+
+- Correct the README-FILES example and its reference to the reference
+  implementation, and correct cells in the research tables.
+
 ## 1.0.1
 
 - Convert to Stardoc for README generation by moving source text for docs into
