@@ -33,8 +33,8 @@ The projects offer varying levels of mutability:
 | joomla    | x        |         |           |
 | klein     |          | x       |           |
 | lithium   |          | x       |           |
-| mediawiki |          | x       |           |
-| nette     | x        |         |           |
+| mediawiki | x        |         |           |
+| nette     |          | x       |           |
 | phalcon   | x        |         |           |
 | psr       |          |         | x (1)     |
 | symfony   | x        |         |           |
@@ -46,7 +46,7 @@ The projects offer varying levels of mutability:
 
 ## Value Retention and Access
 
-Most of the projects retain the `$_FILES` values as an array, and provide access under the native `$_FILES` array keys (`tmp_name`, `full_path` etc.). However, some of the project provide access using public properties or getter methods:
+About half of the projects retain the `$_FILES` values as an array, and provide access under the native `$_FILES` array keys (`tmp_name`, `full_path` etc.). However, some of the projects provide access using public properties or getter methods:
 
 |           | Native Keys | Public Properties | Getter Methods |
 | --------- | ----------- | ----------------- | -------------- |
@@ -63,17 +63,17 @@ Most of the projects retain the `$_FILES` values as an array, and provide access
 | phalcon   |             |                   | x              |
 | psr       |             |                   | x              |
 | symfony   |             |                   | x              |
-| tempest   |             |                   |                |
+| tempest   |             |                   | x              |
 | yii2      |             | x                 |                |
 
 The projects not using native keys use these properties and methods:
 
 |           | `tmp_name`           | `error`      | `name`                    | `full_path`                  | `type`                 | `size`       |
 | --------- | -------------------- | ------------ | ------------------------- | ---------------------------- | ---------------------- | ------------ |
-| ci3       | `$file_temp`         | `$error_msg` | `$file_name`              | `$upload_path`               | `$file_type`           | `$file_size` |
+| ci3       | `$file_temp`         | -            | `$file_name`              | -                            | `$file_type`           | `$file_size` |
 | flight    | `getTempName()`      | `getError()` | `getClientFilename()`     | -                            | `getClientMediaType()` | `getSize()`  |
 | nette     | `getTemporaryFile()` | `getError()` | `getUntrustedName()`      | `getUntrustedFullPath()`     | `getContentType()`     | `getSize()`  |
-| phalcon   | `getTempName()`      | -            | `getName()`               | -                            | `getType()`            | `getSize()   |
+| phalcon   | `getTempName()`      | `getError()` | `getName()`               | -                            | `getType()`            | `getSize()`  |
 | psr       | via `getStream()`    | `getError()` | `getClientFilename()`     | -                            | `getClientMediaType()` | `getSize()`  |
 | symfony   | `getPathName()`      | `getError()` | `getClientOriginalName()` | `getClientOriginalPath()`    | `getClientMimeType()`  | `getSize()`  |
 | tempest   | via `getStream()`    | `getError()` | `getClientFilename()`     | -                            | `getClientMediaType()` | `getSize()`  |
@@ -87,12 +87,12 @@ Some projects retain the `$_FILES` array as given by PHP, while others normalize
 
 |           | Normalizes structure |
 | --------- | -------------------- |
-| aura      | x                    |
+| aura      | x (1)                |
 | cake2     | x                    |
 | ci3       |                      |
 | flight    | x                    |
 | horde     |                      |
-| joomla    |                      |
+| joomla    | x                    |
 | klein     |                      |
 | lithium   | x                    |
 | mediawiki |                      |
@@ -103,27 +103,29 @@ Some projects retain the `$_FILES` array as given by PHP, while others normalize
 | tempest   | x                    |
 | yii2      | x                    |
 
+(1) Aura.Web 2.x normalizes only the five-key structure from before PHP 8.1; with the `full_path` key that PHP 8.1 added, it replaces each value with an empty array.
+
 ## Read Body Content
 
 These projects provide a method to read the body content of the uploaded file:
 
-|           | Read Body Content        |
-| --------- | ------------------------ |
-| aura      |                          |
-| cake2     |                          |
-| ci3       |                          |
-| flight    |                          |
-| horde     |                          |
-| joomla    |                          |
-| klein     |                          |
-| lithium   |                          |
-| mediawiki |                          |
-| nette     | `getContents() : string` |
-| phalcon   |                          |
-| psr       | via `getStream()` (1)    |
-| symfony   | `getContent() : string`  |
-| tempest   | via `getStream()` (1)    |
-| yii2      |                          |
+|           | Read Body Content         |
+| --------- | ------------------------- |
+| aura      |                           |
+| cake2     |                           |
+| ci3       |                           |
+| flight    |                           |
+| horde     |                           |
+| joomla    |                           |
+| klein     |                           |
+| lithium   |                           |
+| mediawiki |                           |
+| nette     | `getContents() : ?string` |
+| phalcon   |                           |
+| psr       | via `getStream()` (1)     |
+| symfony   | `getContent() : string`   |
+| tempest   | via `getStream()` (1)     |
+| yii2      |                           |
 
 (1) Tempest and PSR-7 `getStream()` return a _StreamInterface_, on which the `getContents()` method can be called.
 
@@ -144,7 +146,7 @@ These projects provide a method to move, copy, or rename the uploaded file:
 | mediawiki |                                                        |
 | nette     | `move(string $dest) : $this`                           |
 | phalcon   | `moveTo(string $destination) : bool`                   |
-| psr       | `moveTo(string $dest) : void`                          |
+| psr       | `moveTo(string $targetPath) : void`                    |
 | symfony   | `move(string $directory, ?string $name = null) : File` |
 | tempest   | `moveTo(string $targetPath) : void`                    |
 | yii2      | `saveAs($file, $deleteTempFile = true) : bool`         |
