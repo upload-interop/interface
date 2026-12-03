@@ -80,7 +80,7 @@ $uploads = [
             'error' => 0,
             'name' => 'susie.jpg',
             'full_path' => '/Users/watterson/Pictures/susie.jpg',
-            'size' => 34567,
+            'size' => 45678,
             'type' => 'image/jpeg',
         ],
     ]
@@ -96,7 +96,7 @@ $uploads = [
         1 => /** UploadStruct instance for hobbes.jpg */,
         2 => /** UploadStruct instance for susie.jpg */,
     ]
-]);
+];
 ```
 
-Cf. the reference implementation of `parseUploadFiles()` at [TBD][] and the corresponding `testParseUploadsFiles()` methods at [TBD][].
+Cf. the reference implementation of `newUploadsFromFiles()` at <https://github.com/upload-interop/impl/blob/1.x/src/UploadFactory.php> and the corresponding `testUploadsArrayFilesFrom*()` methods at <https://github.com/upload-interop/impl/blob/1.x/tests/UploadFactoryTest.php>.
